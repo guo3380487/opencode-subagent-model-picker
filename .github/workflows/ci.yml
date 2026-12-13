@@ -1,0 +1,37 @@
+name: CI & OpenCode Compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly check against latest @opencode/plugin to catch ./gui-experimental changes early
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  upstream-compat:
+    name: Check @opencode/plugin@latest Compatibility
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save @opencode/plugin@latest
+      - run: npm run typecheck
+      - run: npm run build

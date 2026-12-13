@@ -1,0 +1,52 @@
+{
+  "name": "opencode-subagent-model-picker",
+  "version": "0.1.0",
+  "description": "OpenCode Desktop plugin for picking Planner, Executor, and any Subagent models & thinking effort directly in the GUI across all connected providers.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-gui",
+    "subagent",
+    "planner",
+    "executor",
+    "model-picker",
+    "reasoning-effort"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./rpc": "./dist/rpc.js",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "dist",
+    "src",
+    "templates",
+    "scripts",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:gui": "vite build",
+    "build": "npm run build:server && npm run build:gui",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.5.0"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.5.1",
+    "@types/node": "^24.0.0",
+    "solid-js": "^1.9.17",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vite-plugin-solid": "^2.11.10"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

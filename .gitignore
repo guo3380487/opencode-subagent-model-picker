@@ -1,0 +1,10 @@
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.env
+.env.*
+opencode.json
+opencode.jsonc
+subagent-backups/
